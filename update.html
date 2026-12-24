@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Update Home 3D</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="icon-256.png">
+<style>
+  :root { --bg: #f3ede3; --card: #fffdf9; --ink: #2b2620; --muted: #6f665c; --oak: #8a5a2b; --oak-dark: #6e4620; --line: #d9cfc1; --bad: #b3412c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Calibri, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; min-height: 100dvh;
+    padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); }
+  .card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 32px 28px 26px; box-shadow: 0 10px 30px rgba(60, 40, 20, .08); text-align: center; }
+  .logo { width: 64px; height: 64px; margin: 0 auto 12px; display: block; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; }
+  .sub { margin: 0 0 22px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+  #pw { width: 100%; font: inherit; font-size: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+    background: #fff; color: var(--ink); text-align: center; letter-spacing: .04em; }
+  #pw:focus { outline: 2px solid var(--oak); outline-offset: 1px; border-color: var(--oak); }
+  .rem { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 18px; font-size: 15px; color: var(--muted); }
+  .rem input { width: 20px; height: 20px; margin: 0; accent-color: var(--oak); }
+  #go { width: 100%; font: inherit; font-size: 17px; font-weight: 600; padding: 14px; border: 0; border-radius: 12px;
+    background: var(--oak); color: #fff; cursor: pointer; }
+  #go:active { background: var(--oak-dark); }
+  #go[disabled], #pw[disabled] { opacity: .6; cursor: default; }
+  #msg { min-height: 1.4em; margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  #msg.bad { color: var(--bad); font-weight: 600; }
+  .foot { margin: 18px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1f1b17; --card: #2a2520; --ink: #f1ebe2; --muted: #b5aa9c; --line: #4a4036; --oak: #a36d38; --oak-dark: #8a5a2b; --bad: #e0806b; }
+    #pw { background: #1f1b17; }
+  }
+
+  .card { max-width: 460px; }
+  .btn { display: block; width: 100%; font: inherit; font-size: 17px; font-weight: 600; padding: 14px; border: 0; border-radius: 12px; background: var(--oak); color: #fff; cursor: pointer; text-align: center; text-decoration: none; }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn:active { background: var(--oak-dark); color: #fff; }
+  .btn:focus-within, .btn:focus-visible { outline: 2px solid var(--oak); outline-offset: 2px; }
+  .drag .card { border-color: var(--oak); box-shadow: 0 0 0 3px var(--oak); }
+  #file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #steps { text-align: left; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  #steps > li { counter-increment: s; padding: 18px 0 0; margin: 0 0 18px; border-top: 1px solid var(--line); }
+  #steps p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
+  #steps p::before { content: counter(s) ". "; font-weight: 600; }
+  #steps small { display: block; margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  #chk { display: flex; gap: 8px; } #chk input { flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); }
+  #chk button { width: auto; font-size: 15px; padding: 12px 16px; }
+  #chkmsg { min-height: 1.4em; }
+  .bad { color: var(--bad) !important; font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="#8a5a2b"/>
+    <path d="M32 13 L52 30 H12 Z" fill="#f3ede3"/>
+    <rect x="18" y="29" width="28" height="22" fill="#f3ede3"/>
+    <rect x="29" y="38" width="6" height="13" fill="#8a5a2b"/>
+  </svg>
+  <h1>Update Home 3D</h1>
+  <p class="sub">Choose the new model file. It is locked with your existing password, here on this device. Nothing is uploaded by this page.</p>
+  <label class="btn" id="pick">Choose new model file<input id="file" type="file" accept=".html,.htm,text/html"></label>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <ol id="steps" hidden>
+    <li><p>Save the locked file.</p><a class="btn" id="save" download="index.html">Save index.html</a>
+      <small>If it is saved as &ldquo;index 2.html&rdquo; or &ldquo;index (1).html&rdquo;, rename it to index.html before you upload it.</small></li>
+    <li><p>Check that your password opens it (optional).</p>
+      <form id="chk"><input id="pw2" type="password" autocomplete="off" placeholder="Password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Password"><button class="btn alt" type="submit">Check</button></form>
+      <small id="chkmsg" role="status" aria-live="polite"></small></li>
+    <li><p>Upload it to GitHub: drop in the locked index.html, then press &ldquo;Commit changes&rdquo;.</p>
+      <a class="btn alt" href="https://github.com/Khaled-Hamad/home-3d/upload/main" target="_blank" rel="noopener noreferrer">Open GitHub upload</a>
+      <small>Upload only the locked index.html. The model file you chose has no password and must stay private.</small></li>
+  </ol>
+</main>
+<script>
+(function () {
+  'use strict';
+  // Public half of the key only: it can lock a file, it cannot open one.
+  var PUB = {"v":1,"kid":"7d95666415b3","salt":"w83OV4h0QUDfPKtdRIEa9A==","iter":600000,"x":"LlexxvtkV5M8kulFdgerFLfJqmXuRKuH42FgJnREEWo","y":"czsfp0PajKOXW-U5aH1Fa-umKNCgmJju05onPnLf_Fc","info":"home3d-v1"};
+  // The lock page itself, with a gap where the locked model goes.
+  var TPL = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJNU1JBSV9MYWJlbF9jM2ZlYjQzZS05NWQ0LTQyYTEtYWU5Ny04NWQxMzY5OTFhOTVfQUlfRGlzY2xvc3VyZSIgY29udGVudD0iTWFkZSB3aXRoIEFJIj4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLCB2aWV3cG9ydC1maXQ9Y292ZXIiPgo8dGl0bGU+SG9tZSAzRDwvdGl0bGU+CjxtZXRhIG5hbWU9InJvYm90cyIgY29udGVudD0ibm9pbmRleCwgbm9mb2xsb3ciPgo8bWV0YSBuYW1lPSJjb2xvci1zY2hlbWUiIGNvbnRlbnQ9ImxpZ2h0IGRhcmsiPgo8bWV0YSBuYW1lPSJhcHBsZS1tb2JpbGUtd2ViLWFwcC1jYXBhYmxlIiBjb250ZW50PSJ5ZXMiPgo8bWV0YSBuYW1lPSJtb2JpbGUtd2ViLWFwcC1jYXBhYmxlIiBjb250ZW50PSJ5ZXMiPgo8bWV0YSBuYW1lPSJhcHBsZS1tb2JpbGUtd2ViLWFwcC10aXRsZSIgY29udGVudD0iSG9tZSAzRCI+CjxtZXRhIG5hbWU9ImFwcGxlLW1vYmlsZS13ZWItYXBwLXN0YXR1cy1iYXItc3R5bGUiIGNvbnRlbnQ9ImRlZmF1bHQiPgo8bWV0YSBuYW1lPSJ0aGVtZS1jb2xvciIgY29udGVudD0iI2YzZWRlMyI+CjxtZXRhIG5hbWU9InRoZW1lLWNvbG9yIiBtZWRpYT0iKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSIgY29udGVudD0iIzFmMWIxNyI+CjxsaW5rIHJlbD0ibWFuaWZlc3QiIGhyZWY9Im1hbmlmZXN0LndlYm1hbmlmZXN0Ij4KPGxpbmsgcmVsPSJhcHBsZS10b3VjaC1pY29uIiBocmVmPSJpY29uLTI1Ni5wbmciPgo8bGluayByZWw9Imljb24iIHR5cGU9ImltYWdlL3BuZyIgaHJlZj0iaWNvbi0yNTYucG5nIj4KPHN0eWxlPgogIDpyb290IHsgLS1iZzogI2YzZWRlMzsgLS1jYXJkOiAjZmZmZGY5OyAtLWluazogIzJiMjYyMDsgLS1tdXRlZDogIzZmNjY1YzsgLS1vYWs6ICM4YTVhMmI7IC0tb2FrLWRhcms6ICM2ZTQ2MjA7IC0tbGluZTogI2Q5Y2ZjMTsgLS1iYWQ6ICNiMzQxMmM7IH0KICAqIHsgYm94LXNpemluZzogYm9yZGVyLWJveDsgfQogIGh0bWwsIGJvZHkgeyBtYXJnaW46IDA7IGJhY2tncm91bmQ6IHZhcigtLWJnKTsgY29sb3I6IHZhcigtLWluayk7CiAgICBmb250LWZhbWlseTogIlNlZ29lIFVJIiwgLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCBzeXN0ZW0tdWksIENhbGlicmksIHNhbnMtc2VyaWY7IH0KICBib2R5IHsgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IG1pbi1oZWlnaHQ6IDEwMHZoOyBtaW4taGVpZ2h0OiAxMDBkdmg7CiAgICBwYWRkaW5nOiBtYXgoMjRweCwgZW52KHNhZmUtYXJlYS1pbnNldC10b3ApKSAyNHB4IG1heCgyNHB4LCBlbnYoc2FmZS1hcmVhLWluc2V0LWJvdHRvbSkpOyB9CiAgLmNhcmQgeyB3aWR0aDogMTAwJTsgbWF4LXdpZHRoOiA0MDBweDsgYmFja2dyb3VuZDogdmFyKC0tY2FyZCk7IGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpbmUpOyBib3JkZXItcmFkaXVzOiAxOHB4OwogICAgcGFkZGluZzogMzJweCAyOHB4IDI2cHg7IGJveC1zaGFkb3c6IDAgMTBweCAzMHB4IHJnYmEoNjAsIDQwLCAyMCwgLjA4KTsgdGV4dC1hbGlnbjogY2VudGVyOyB9CiAgLmxvZ28geyB3aWR0aDogNjRweDsgaGVpZ2h0OiA2NHB4OyBtYXJnaW46IDAgYXV0byAxMnB4OyBkaXNwbGF5OiBibG9jazsgfQogIGgxIHsgZm9udC1zaXplOiAyNnB4OyBmb250LXdlaWdodDogNjAwOyBtYXJnaW46IDAgMCA2cHg7IH0KICAuc3ViIHsgbWFyZ2luOiAwIDAgMjJweDsgY29sb3I6IHZhcigtLW11dGVkKTsgZm9udC1zaXplOiAxNXB4OyBsaW5lLWhlaWdodDogMS40OyB9CiAgI3B3IHsgd2lkdGg6IDEwMCU7IGZvbnQ6IGluaGVyaXQ7IGZvbnQtc2l6ZTogMThweDsgcGFkZGluZzogMTRweCAxNnB4OyBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saW5lKTsgYm9yZGVyLXJhZGl1czogMTJweDsKICAgIGJhY2tncm91bmQ6ICNmZmY7IGNvbG9yOiB2YXIoLS1pbmspOyB0ZXh0LWFsaWduOiBjZW50ZXI7IGxldHRlci1zcGFjaW5nOiAuMDRlbTsgfQogICNwdzpmb2N1cyB7IG91dGxpbmU6IDJweCBzb2xpZCB2YXIoLS1vYWspOyBvdXRsaW5lLW9mZnNldDogMXB4OyBib3JkZXItY29sb3I6IHZhcigtLW9hayk7IH0KICAucmVtIHsgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IGdhcDogOHB4OyBtYXJnaW46IDE0cHggMCAxOHB4OyBmb250LXNpemU6IDE1cHg7IGNvbG9yOiB2YXIoLS1tdXRlZCk7IH0KICAucmVtIGlucHV0IHsgd2lkdGg6IDIwcHg7IGhlaWdodDogMjBweDsgbWFyZ2luOiAwOyBhY2NlbnQtY29sb3I6IHZhcigtLW9hayk7IH0KICAjZ28geyB3aWR0aDogMTAwJTsgZm9udDogaW5oZXJpdDsgZm9udC1zaXplOiAxN3B4OyBmb250LXdlaWdodDogNjAwOyBwYWRkaW5nOiAxNHB4OyBib3JkZXI6IDA7IGJvcmRlci1yYWRpdXM6IDEycHg7CiAgICBiYWNrZ3JvdW5kOiB2YXIoLS1vYWspOyBjb2xvcjogI2ZmZjsgY3Vyc29yOiBwb2ludGVyOyB9CiAgI2dvOmFjdGl2ZSB7IGJhY2tncm91bmQ6IHZhcigtLW9hay1kYXJrKTsgfQogICNnb1tkaXNhYmxlZF0sICNwd1tkaXNhYmxlZF0geyBvcGFjaXR5OiAuNjsgY3Vyc29yOiBkZWZhdWx0OyB9CiAgI21zZyB7IG1pbi1oZWlnaHQ6IDEuNGVtOyBtYXJnaW46IDE0cHggMCAwOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiB2YXIoLS1tdXRlZCk7IH0KICAjbXNnLmJhZCB7IGNvbG9yOiB2YXIoLS1iYWQpOyBmb250LXdlaWdodDogNjAwOyB9CiAgLmZvb3QgeyBtYXJnaW46IDE4cHggMCAwOyBmb250LXNpemU6IDEycHg7IGNvbG9yOiB2YXIoLS1tdXRlZCk7IGxpbmUtaGVpZ2h0OiAxLjQ7IH0KICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgICA6cm9vdCB7IC0tYmc6ICMxZjFiMTc7IC0tY2FyZDogIzJhMjUyMDsgLS1pbms6ICNmMWViZTI7IC0tbXV0ZWQ6ICNiNWFhOWM7IC0tbGluZTogIzRhNDAzNjsgLS1vYWs6ICNhMzZkMzg7IC0tb2FrLWRhcms6ICM4YTVhMmI7IC0tYmFkOiAjZTA4MDZiOyB9CiAgICAjcHcgeyBiYWNrZ3JvdW5kOiAjMWYxYjE3OyB9CiAgfQo8L3N0eWxlPgo8L2hlYWQ+Cjxib2R5Pgo8bWFpbiBjbGFzcz0iY2FyZCI+CiAgPHN2ZyBjbGFzcz0ibG9nbyIgdmlld0JveD0iMCAwIDY0IDY0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+CiAgICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzhhNWEyYiIvPgogICAgPHBhdGggZD0iTTMyIDEzIEw1MiAzMCBIMTIgWiIgZmlsbD0iI2YzZWRlMyIvPgogICAgPHJlY3QgeD0iMTgiIHk9IjI5IiB3aWR0aD0iMjgiIGhlaWdodD0iMjIiIGZpbGw9IiNmM2VkZTMiLz4KICAgIDxyZWN0IHg9IjI5IiB5PSIzOCIgd2lkdGg9IjYiIGhlaWdodD0iMTMiIGZpbGw9IiM4YTVhMmIiLz4KICA8L3N2Zz4KICA8aDE+SG9tZSAzRDwvaDE+CiAgPHAgY2xhc3M9InN1YiI+UHJpdmF0ZSAzRCBtb2RlbC4gRW50ZXIgdGhlIHBhc3N3b3JkIHRvIG9wZW4gaXQuPC9wPgogIDxmb3JtIGlkPSJmIiBhdXRvY29tcGxldGU9Im9uIj4KICAgIDxpbnB1dCBpZD0icHciIHR5cGU9InBhc3N3b3JkIiBhdXRvY29tcGxldGU9ImN1cnJlbnQtcGFzc3dvcmQiIHBsYWNlaG9sZGVyPSJQYXNzd29yZCIgYXV0b2NhcGl0YWxpemU9Im5vbmUiIGF1dG9jb3JyZWN0PSJvZmYiIHNwZWxsY2hlY2s9ImZhbHNlIiBhcmlhLWxhYmVsPSJQYXNzd29yZCI+CiAgICA8bGFiZWwgY2xhc3M9InJlbSI+PGlucHV0IGlkPSJyZW0iIHR5cGU9ImNoZWNrYm94IiBjaGVja2VkPiBSZW1lbWJlciBvbiB0aGlzIGRldmljZTwvbGFiZWw+CiAgICA8YnV0dG9uIGlkPSJnbyIgdHlwZT0ic3VibWl0Ij5PcGVuPC9idXR0b24+CiAgICA8cCBpZD0ibXNnIiByb2xlPSJzdGF0dXMiIGFyaWEtbGl2ZT0icG9saXRlIj48L3A+CiAgPC9mb3JtPgogIDxwIGNsYXNzPSJmb290Ij5UaGUgbW9kZWwgaXMgZW5jcnlwdGVkLiBXaXRob3V0IHRoZSBwYXNzd29yZCB0aGlzIHBhZ2UgaG9sZHMgbm90aGluZyByZWFkYWJsZS48L3A+CjwvbWFpbj4KPHNjcmlwdCBpZD0iYmYtZGF0YSIgdHlwZT0iYXBwbGljYXRpb24vanNvbiI+QEBEQVRBQEA8L3NjcmlwdD4KPHNjcmlwdD4KKGZ1bmN0aW9uICgpIHsKICAndXNlIHN0cmljdCc7CiAgLypDUllQVE8tU1RBUlQqLwogIHZhciB0ZSA9IG5ldyBUZXh0RW5jb2RlcigpOwogIGZ1bmN0aW9uIGI2NChzKSB7IHZhciBiaW4gPSBhdG9iKHMpLCBvdXQgPSBuZXcgVWludDhBcnJheShiaW4ubGVuZ3RoKTsgZm9yICh2YXIgaSA9IDA7IGkgPCBiaW4ubGVuZ3RoOyBpKyspIG91dFtpXSA9IGJpbi5jaGFyQ29kZUF0KGkpOyByZXR1cm4gb3V0OyB9CiAgZnVuY3Rpb24gYjY0dShieXRlcykgeyB2YXIgcyA9ICcnOyBmb3IgKHZhciBpID0gMDsgaSA8IGJ5dGVzLmxlbmd0aDsgaSsrKSBzICs9IFN0cmluZy5mcm9tQ2hhckNvZGUoYnl0ZXNbaV0pOyByZXR1cm4gYnRvYShzKS5yZXBsYWNlKC9cKy9nLCAnLScpLnJlcGxhY2UoL1wvL2csICdfJykucmVwbGFjZSgvPSskLywgJycpOyB9CiAgZnVuY3Rpb24gbm9ybShwdykgeyByZXR1cm4gU3RyaW5nKHB3IHx8ICcnKS50b0xvd2VyQ2FzZSgpLnJlcGxhY2UoL1teYS16MC05XS9nLCAnJyk7IH0KICBhc3luYyBmdW5jdGlvbiBrZXlGcm9tUGFzc3dvcmQoUCwgcHcpIHsKICAgIHZhciBzdWJ0bGUgPSBjcnlwdG8uc3VidGxlOwogICAgdmFyIGJhc2UgPSBhd2FpdCBzdWJ0bGUuaW1wb3J0S2V5KCdyYXcnLCB0ZS5lbmNvZGUobm9ybShwdykpLCAnUEJLREYyJywgZmFsc2UsIFsnZGVyaXZlQml0cyddKTsKICAgIHZhciBiaXRzID0gbmV3IFVpbnQ4QXJyYXkoYXdhaXQgc3VidGxlLmRlcml2ZUJpdHMoeyBuYW1lOiAnUEJLREYyJywgaGFzaDogJ1NIQS0yNTYnLCBzYWx0OiBiNjQoUC5zYWx0KSwgaXRlcmF0aW9uczogUC5pdGVyIH0sIGJhc2UsIDI1NikpOwogICAgdmFyIE4gPSBCaWdJbnQoJzB4RkZGRkZGRkYwMDAwMDAwMEZGRkZGRkZGRkZGRkZGRkZCQ0U2RkFBREE3MTc5RTg0RjNCOUNBQzJGQzYzMjU1MScpOwogICAgdmFyIHYgPSBCaWdJbnQoMCksIGs7CiAgICBmb3IgKGsgPSAwOyBrIDwgMzI7IGsrKykgdiA9ICh2IDw8IEJpZ0ludCg4KSkgfCBCaWdJbnQoYml0c1trXSk7CiAgICB2YXIgZCA9IHYgJSAoTiAtIEJpZ0ludCgxKSkgKyBCaWdJbnQoMSk7CiAgICB2YXIgZGIgPSBuZXcgVWludDhBcnJheSgzMik7CiAgICBmb3IgKGsgPSAzMTsgayA+PSAwOyBrLS0pIHsgZGJba10gPSBOdW1iZXIoZCAmIEJpZ0ludCgyNTUpKTsgZCA9IGQgPj4gQmlnSW50KDgpOyB9CiAgICByZXR1cm4geyBrdHk6ICdFQycsIGNydjogJ1AtMjU2JywgeDogUC54LCB5OiBQLnksIGQ6IGI2NHUoZGIpLCBleHQ6IHRydWUgfTsKICB9CiAgYXN5bmMgZnVuY3Rpb24gb3BlbldpdGhLZXkoUCwgandrKSB7CiAgICB2YXIgc3VidGxlID0gY3J5cHRvLnN1YnRsZTsKICAgIHZhciBwcml2ID0gYXdhaXQgc3VidGxlLmltcG9ydEtleSgnandrJywgandrLCB7IG5hbWU6ICdFQ0RIJywgbmFtZWRDdXJ2ZTogJ1AtMjU2JyB9LCBmYWxzZSwgWydkZXJpdmVCaXRzJ10pOwogICAgdmFyIGVwa1JhdyA9IGI2NChQLmVwayk7CiAgICB2YXIgZXBrID0gYXdhaXQgc3VidGxlLmltcG9ydEtleSgncmF3JywgZXBrUmF3LCB7IG5hbWU6ICdFQ0RIJywgbmFtZWRDdXJ2ZTogJ1AtMjU2JyB9LCBmYWxzZSwgW10pOwogICAgdmFyIHogPSBhd2FpdCBzdWJ0bGUuZGVyaXZlQml0cyh7IG5hbWU6ICdFQ0RIJywgcHVibGljOiBlcGsgfSwgcHJpdiwgMjU2KTsKICAgIHZhciBoayA9IGF3YWl0IHN1YnRsZS5pbXBvcnRLZXkoJ3JhdycsIHosICdIS0RGJywgZmFsc2UsIFsnZGVyaXZlS2V5J10pOwogICAgdmFyIGFlcyA9IGF3YWl0IHN1YnRsZS5kZXJpdmVLZXkoeyBuYW1lOiAnSEtERicsIGhhc2g6ICdTSEEtMjU2Jywgc2FsdDogZXBrUmF3LCBpbmZvOiB0ZS5lbmNvZGUoUC5pbmZvKSB9LCBoaywgeyBuYW1lOiAnQUVTLUdDTScsIGxlbmd0aDogMjU2IH0sIGZhbHNlLCBbJ2RlY3J5cHQnXSk7CiAgICB2YXIgZ3ogPSBhd2FpdCBzdWJ0bGUuZGVjcnlwdCh7IG5hbWU6ICdBRVMtR0NNJywgaXY6IGI2NChQLml2KSB9LCBhZXMsIGI2NChQLmN0KSk7CiAgICB2YXIgc3RyZWFtID0gbmV3IEJsb2IoW2d6XSkuc3RyZWFtKCkucGlwZVRocm91Z2gobmV3IERlY29tcHJlc3Npb25TdHJlYW0oJ2d6aXAnKSk7CiAgICByZXR1cm4gYXdhaXQgbmV3IFJlc3BvbnNlKHN0cmVhbSkudGV4dCgpOwogIH0KICAvKkNSWVBUTy1FTkQqLwogIHZhciBQID0gSlNPTi5wYXJzZShkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYmYtZGF0YScpLnRleHRDb250ZW50KTsKICB2YXIgS0VZID0gJ2hvbWUzZC1rZXktJyArIFAua2lkOwogIGZ1bmN0aW9uICQoaWQpIHsgcmV0dXJuIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKTsgfQogIGZ1bmN0aW9uIG1zZyh0LCBiYWQpIHsgdmFyIG0gPSAkKCdtc2cnKTsgbS50ZXh0Q29udGVudCA9IHQ7IG0uY2xhc3NOYW1lID0gYmFkID8gJ2JhZCcgOiAnJzsgfQogIGZ1bmN0aW9uIGJ1c3kob24pIHsgJCgnZ28nKS5kaXNhYmxlZCA9IG9uOyAkKCdwdycpLmRpc2FibGVkID0gb247IH0KICBmdW5jdGlvbiBzYXZlZCgpIHsgdHJ5IHsgcmV0dXJuIEpTT04ucGFyc2UobG9jYWxTdG9yYWdlLmdldEl0ZW0oS0VZKSB8fCAnbnVsbCcpOyB9IGNhdGNoIChlKSB7IHJldHVybiBudWxsOyB9IH0KICBmdW5jdGlvbiByZW1lbWJlcihqd2spIHsgdHJ5IHsgbG9jYWxTdG9yYWdlLnNldEl0ZW0oS0VZLCBKU09OLnN0cmluZ2lmeShqd2spKTsgfSBjYXRjaCAoZSkge30gfQogIGZ1bmN0aW9uIGZvcmdldCgpIHsKICAgIHRyeSB7IE9iamVjdC5rZXlzKGxvY2FsU3RvcmFnZSkuZm9yRWFjaChmdW5jdGlvbiAoaykgeyBpZiAoay5pbmRleE9mKCdob21lM2Qta2V5LScpID09PSAwKSBsb2NhbFN0b3JhZ2UucmVtb3ZlSXRlbShrKTsgfSk7IH0gY2F0Y2ggKGUpIHt9CiAgfQogIGZ1bmN0aW9uIHNob3coaHRtbCkgeyBkb2N1bWVudC5vcGVuKCk7IGRvY3VtZW50LndyaXRlKGh0bWwpOyBkb2N1bWVudC5jbG9zZSgpOyB9CiAgYXN5bmMgZnVuY3Rpb24gdW5sb2NrV2l0aChqd2ssIGtlZXApIHsKICAgIHZhciBodG1sID0gYXdhaXQgb3BlbldpdGhLZXkoUCwgandrKTsKICAgIGlmIChrZWVwKSByZW1lbWJlcihqd2spOwogICAgc2hvdyhodG1sKTsKICB9CiAgYXN5bmMgZnVuY3Rpb24gc3RhcnQoKSB7CiAgICBpZiAoJ3NlcnZpY2VXb3JrZXInIGluIG5hdmlnYXRvciAmJiBsb2NhdGlvbi5wcm90b2NvbCA9PT0gJ2h0dHBzOicpIHsKICAgICAgbmF2aWdhdG9yLnNlcnZpY2VXb3JrZXIucmVnaXN0ZXIoJ3N3LmpzJykuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgfQogICAgaWYgKCEod2luZG93LmNyeXB0byAmJiBjcnlwdG8uc3VidGxlICYmIHdpbmRvdy5EZWNvbXByZXNzaW9uU3RyZWFtICYmIHR5cGVvZiBCaWdJbnQgPT09ICdmdW5jdGlvbicpKSB7CiAgICAgIG1zZygnVGhpcyBkZXZpY2UgbmVlZHMgYSBuZXdlciBicm93c2VyIChpUGFkT1MgMTYuNCBvciBsYXRlcikgdG8gb3BlbiB0aGUgbW9kZWwuJywgdHJ1ZSk7CiAgICAgIGJ1c3kodHJ1ZSk7CiAgICAgIHJldHVybjsKICAgIH0KICAgIGlmICgvWz8mXWxvY2tcYi8udGVzdChsb2NhdGlvbi5zZWFyY2gpKSB7CiAgICAgIGZvcmdldCgpOwogICAgICB0cnkgeyBoaXN0b3J5LnJlcGxhY2VTdGF0ZShudWxsLCAnJywgbG9jYXRpb24ucGF0aG5hbWUpOyB9IGNhdGNoIChlKSB7fQogICAgICBtc2coJ0xvY2tlZCBvbiB0aGlzIGRldmljZS4nKTsKICAgIH0KICAgIHZhciBqd2sgPSBzYXZlZCgpOwogICAgaWYgKGp3aykgewogICAgICBidXN5KHRydWUpOyBtc2coJ09wZW5pbmdcdTIwMjYnKTsKICAgICAgdHJ5IHsgYXdhaXQgdW5sb2NrV2l0aChqd2ssIGZhbHNlKTsgcmV0dXJuOyB9IGNhdGNoIChlKSB7IGZvcmdldCgpOyBidXN5KGZhbHNlKTsgbXNnKCcnKTsgfQogICAgfQogICAgJCgnZicpLmFkZEV2ZW50TGlzdGVuZXIoJ3N1Ym1pdCcsIGFzeW5jIGZ1bmN0aW9uIChldikgewogICAgICBldi5wcmV2ZW50RGVmYXVsdCgpOwogICAgICB2YXIgcHcgPSAkKCdwdycpLnZhbHVlOwogICAgICBpZiAoIW5vcm0ocHcpKSB7IG1zZygnRW50ZXIgdGhlIHBhc3N3b3JkLicsIHRydWUpOyByZXR1cm47IH0KICAgICAgYnVzeSh0cnVlKTsgbXNnKCdVbmxvY2tpbmdcdTIwMjYnKTsKICAgICAgdHJ5IHsKICAgICAgICB2YXIgayA9IGF3YWl0IGtleUZyb21QYXNzd29yZChQLCBwdyk7CiAgICAgICAgYXdhaXQgdW5sb2NrV2l0aChrLCAkKCdyZW0nKS5jaGVja2VkKTsKICAgICAgfSBjYXRjaCAoZSkgewogICAgICAgIGJ1c3koZmFsc2UpOwogICAgICAgIG1zZygnVGhhdCBwYXNzd29yZCBkaWQgbm90IHdvcmsuIENoZWNrIGl0IGFuZCB0cnkgYWdhaW4uJywgdHJ1ZSk7CiAgICAgICAgJCgncHcnKS5zZWxlY3QoKTsKICAgICAgfQogICAgfSk7CiAgfQogIGlmIChkb2N1bWVudC5yZWFkeVN0YXRlID09PSAnbG9hZGluZycpIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ0RPTUNvbnRlbnRMb2FkZWQnLCBzdGFydCk7IGVsc2Ugc3RhcnQoKTsKfSkoKTsKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgo=";
+  /*CRYPTO-START*/
+  var te = new TextEncoder();
+  function b64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function b64u(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function norm(pw) { return String(pw || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  async function keyFromPassword(P, pw) {
+    var subtle = crypto.subtle;
+    var base = await subtle.importKey('raw', te.encode(norm(pw)), 'PBKDF2', false, ['deriveBits']);
+    var bits = new Uint8Array(await subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(P.salt), iterations: P.iter }, base, 256));
+    var N = BigInt('0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551');
+    var v = BigInt(0), k;
+    for (k = 0; k < 32; k++) v = (v << BigInt(8)) | BigInt(bits[k]);
+    var d = v % (N - BigInt(1)) + BigInt(1);
+    var db = new Uint8Array(32);
+    for (k = 31; k >= 0; k--) { db[k] = Number(d & BigInt(255)); d = d >> BigInt(8); }
+    return { kty: 'EC', crv: 'P-256', x: P.x, y: P.y, d: b64u(db), ext: true };
+  }
+  async function openWithKey(P, jwk) {
+    var subtle = crypto.subtle;
+    var priv = await subtle.importKey('jwk', jwk, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+    var epkRaw = b64(P.epk);
+    var epk = await subtle.importKey('raw', epkRaw, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    var z = await subtle.deriveBits({ name: 'ECDH', public: epk }, priv, 256);
+    var hk = await subtle.importKey('raw', z, 'HKDF', false, ['deriveKey']);
+    var aes = await subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: epkRaw, info: te.encode(P.info) }, hk, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var gz = await subtle.decrypt({ name: 'AES-GCM', iv: b64(P.iv) }, aes, b64(P.ct));
+    var stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(stream).text();
+  }
+  /*CRYPTO-END*/
+  function $(id) { return document.getElementById(id); }
+  function msg(t, bad) { $('msg').textContent = t; $('msg').className = bad ? 'bad' : ''; }
+  function b64e(u) { var s = ''; for (var i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }
+  async function pipe(bytes, t) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(t)).arrayBuffer()); }
+  async function lock(bytes) {
+    var S = crypto.subtle, C = { name: 'ECDH', namedCurve: 'P-256' };
+    var to = await S.importKey('jwk', { kty: 'EC', crv: 'P-256', x: PUB.x, y: PUB.y, ext: true }, C, false, []);
+    var e = await S.generateKey(C, false, ['deriveBits']);
+    var epk = new Uint8Array(await S.exportKey('raw', e.publicKey));
+    var hk = await S.importKey('raw', await S.deriveBits({ name: 'ECDH', public: to }, e.privateKey, 256), 'HKDF', false, ['deriveKey']);
+    var aes = await S.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: epk, info: te.encode(PUB.info) }, hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var ct = new Uint8Array(await S.encrypt({ name: 'AES-GCM', iv: iv }, aes, await pipe(bytes, new CompressionStream('gzip'))));
+    // read it back before offering it
+    var back = await pipe(new Uint8Array(await S.decrypt({ name: 'AES-GCM', iv: iv }, aes, ct)), new DecompressionStream('gzip'));
+    if (back.length !== bytes.length || !back.every(function (v, i) { return v === bytes[i]; })) throw new Error('read-back');
+    return Object.assign({}, PUB, { epk: b64e(epk), iv: b64e(iv), ct: b64e(ct) });
+  }
+  var url = null, locked = null, turn = 0;
+  async function take(file) {
+    if (!file) return;
+    var my = ++turn;
+    $('steps').hidden = true; locked = null; $('pw2').value = ''; $('chkmsg').textContent = '';
+    if (url) { URL.revokeObjectURL(url); url = null; }
+    $('save').removeAttribute('href');
+    msg('Locking ' + file.name + '\u2026');
+    try {
+      var bytes = new Uint8Array(await file.arrayBuffer()), text;
+      try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (e) { text = ''; }
+      if (my !== turn) return;
+      if (!/<html[\s>]/i.test(text)) return msg('That is not a web page file. Choose the .html file of the model.', true);
+      if (/id="bf-data"[^>]*>\s*\{[^<]*"ct":/.test(text)) return msg('That file is already locked. Choose the unlocked model file.', true);
+      if (/<title>Update Home 3D/.test(text)) return msg('That is this update page. Choose the model file.', true);
+      var P = await lock(bytes);
+      if (my !== turn) return;
+      var out = new Blob([new TextDecoder().decode(b64(TPL)).replace('@@DATA@@', function () { return JSON.stringify(P); })], { type: 'text/html' });
+      locked = P; url = URL.createObjectURL(out); $('save').href = url;
+      $('steps').hidden = false;
+      msg('Locked: ' + file.name + ' (' + (out.size / 1048576).toFixed(1) + ' MB).');
+    } catch (e) { if (my === turn) msg('The file could not be locked. Nothing was saved. Try again.', true); }
+  }
+  $('file').addEventListener('change', function () { take(this.files[0]); this.value = ''; });
+  document.addEventListener('dragover', function (e) { e.preventDefault(); document.body.classList.add('drag'); });
+  document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) document.body.classList.remove('drag'); });
+  document.addEventListener('drop', function (e) { e.preventDefault(); document.body.classList.remove('drag'); if (!$('file').disabled) take(e.dataTransfer.files[0]); });
+  $('chk').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var c = $('chkmsg'), P = locked, pw = $('pw2').value; if (!P) return;
+    if (!norm(pw)) { c.className = 'bad'; c.textContent = 'Enter the password.'; return; }
+    c.className = ''; c.textContent = 'Checking\u2026';
+    var ok = false;
+    try { await openWithKey(P, await keyFromPassword(P, pw)); ok = true; } catch (e) {}
+    if (P !== locked) return;
+    $('pw2').value = ''; c.className = ok ? '' : 'bad';
+    c.textContent = ok ? 'Your password opens this file.' : 'That password does not open this file. Check it and try again.';
+  });
+  if (!(window.crypto && crypto.subtle && window.CompressionStream && typeof BigInt === 'function')) {
+    msg('This device needs a newer browser (iPadOS 16.4 or later), and the page must be opened from its https address.', true);
+    $('file').disabled = true; $('pick').style.opacity = .6;
+  }
+})();
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ intake/index.html  ──package.zip──▶  projects/<slug>/ (brief, plans, l
 2. On github.com choose **New repository**: name `apartment-3d-model`, **Private**, no README, no .gitignore. Create it.
 3. On the empty repository page choose **uploading an existing file**. Drag everything inside the
    `apartment-3d-model` folder into the page, including the hidden items `.github`, `.gitattributes` and `.gitignore`
-   (turn on "show hidden files" in File Explorer or Finder to see them). Write "Kit v2.17" and **Commit changes**.
+   (turn on "show hidden files" in File Explorer or Finder to see them). Write "Kit v2.18" and **Commit changes**.
 
 **Option B, with Git**
 
@@ -28,14 +28,14 @@ intake/index.html  ──package.zip──▶  projects/<slug>/ (brief, plans, l
 cd apartment-3d-model
 git init -b main
 git add .
-git commit -m "Apartment 3D model kit v2.17"
+git commit -m "Apartment 3D model kit v2.18"
 git remote add origin https://github.com/<your-account>/apartment-3d-model.git
 git push -u origin main
 # or, with the GitHub CLI:  gh repo create apartment-3d-model --private --source . --push
 ```
 
 **Updating from an earlier kit:** unzip the new kit and upload its files over the repository (as in Option A, or copy
-them into your clone), then commit "Kit v2.17". Your `projects/` folder is not touched.
+them into your clone), then commit "Kit v2.18". Your `projects/` folder is not touched.
 
 Keep the repository **private**. Never publish `projects/`: it holds owners' plans. To put the owner app online, follow
 `docs/publishing.md` (it publishes the app alone).
@@ -90,7 +90,7 @@ for the browser test `npm install` then `npx playwright install chromium`.
 | `docs/` | `publishing.md` (sharing and publishing the app), `api-contract.md` (the future build service) |
 | `tools/mock-build-service.js` | A stand-in build service for testing "Send the package" |
 | `.github/workflows/publish-intake.yml` | Manual workflow that publishes only the app to GitHub Pages |
-| `assets/template.html` | The template model: Bloomfields v2.3f (29 Dec 2026), about 2.5 MB, works offline. It opens on the home screen (room sheets, scenes, security, doors and windows that open with a click, a close-up view and settings for every device) and keeps the design tools, the UPS load table and the Sun, wind & temperature panel |
+| `assets/template.html` | The template model: Bloomfields v2.3h (29 Dec 2026), about 2.5 MB, works offline. It opens on the home screen (room sheets, scenes, security, doors and windows that open with a click, a close-up view and settings for every device) and keeps the design tools, the UPS load table and the Sun, wind & temperature panel |
 | `assets/bloomfields-layout.json` | The template's layout tables, the worked example |
 | `references/` | How the model is built, every layout table, the brief format, the questionnaire, build and test notes, house rules |
 | `scripts/` | `brief_check.py`, `layout_io.js`, `check_gaps.py`, `syntax_check.py`, `render_test.js`, `shots-example.json` |
@@ -109,6 +109,7 @@ beside the zip, as `3D-Model-Kit-Bloomfields-3D-Model.html` (the same file as `p
 
 ## Changelog
 
+- **kit-v2.18 (29 Dec 2026)**: template Bloomfields model v2.3h. Model v2.3h (29 Dec 2026): new kitchen with a 90 cm gas hob over a 90 cm built-in oven, no oven tower and no pantry (continuous counter and wall units), microwave in an open oak box; garden glass from floor to ceiling; both girls' glass panels slide; no shared switch ports (home control screen on port 23, mini PC on SFP 25); the model opens in its photoreal look (soft sun shadows and depth in the corners). Kit v2.17 kept as `3D-Model-Kit_2026-12-29.zip`.
 - **kit-v2.17 (29 Dec 2026)**: template Bloomfields model v2.3f. Model v2.3a to v2.3f (28 Dec 2026): reception AC is a wall split unit over the entry mirror and the kitchen AC box is gone, so the kitchen units run to the 2.70 m ceiling; the slatted entry partition is 30% of its length; the family shower has a wall-hung seat under the rain head, a linear drain across under it, a lit 12 V niche raised to 1.40-1.70 m and a hand shower below it; 2 kW electric wall heaters in the family bathroom and en-suite; no master drop wall; the girls' wardrobes are 0.85 m with mirror doors and their AC is centred on the door; the six chosen Hikvision 6 MP cameras with their real view angles and a DS-7616NXI-K2 recorder with a 6 TB disk in the rack; the ceiling shadow-gap LED shows lit with a soft wall wash and a floor shadow gap with no light runs at the foot of every wall in every room. Kit v2.16 kept as `3D-Model-Kit_2026-12-27.zip`.
 - **kit-v2.16 (27 Dec 2026)**: template Bloomfields model v2.2z. v2.2y adds a Photo view: a level camera at eye level (1.45 m) with real lenses (16 to 35 mm full-frame), ready photo spots in each room, Day or Evening light, a Depth option and Take photo for a sharp 3:2 picture; the entry mirror now draws in every browser. v2.2z makes the home screen's status chips fit narrow screens: they keep the icon and number, then the date line makes way, then they take a row of their own. Kit v2.15 kept as `3D-Model-Kit_2026-12-24.zip`.
 - **kit-v2.15 (24 Dec 2026)**: template Bloomfields model v2.2x. Model v2.2x: new ceiling lighting plan (no chandeliers, side and bedside pendants, wall sconces, an LED gap key in most rooms), plain relay switches in the WC and bathrooms, a pantry corner and black-steel appliances in the kitchen, two water heaters, four indoor cameras and a home control screen, sensors kept only as a plan for portable ones, openable wardrobes and joinery, and many socket moves. Kit v2.14 kept as `3D-Model-Kit_2026-12-20_2.zip`.

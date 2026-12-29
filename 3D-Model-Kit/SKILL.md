@@ -9,7 +9,7 @@ One self-contained HTML file per apartment, built by changing the layout data an
 template instead of starting from scratch.
 
 ## What is in this skill
-- `assets/template.html`: the Bloomfields model v2.3f (29 Dec 2026), the starting point for every new apartment. It
+- `assets/template.html`: the Bloomfields model v2.3h (29 Dec 2026), the starting point for every new apartment. It
   opens on the home screen, the Home Assistant style panel over the 3D model: a sheet per room (lights and moods, AC,
   shutter, TV, fans, wall switches, doors and windows, its devices), scenes, security, a click on a door, window or
   shutter opens or closes it, and a click on a device opens its close-up with its live state and settings. For a new
@@ -172,6 +172,7 @@ the dated skill zip, and the finished model on its own as `3D-Model-Kit-Bloomfie
 
 | Version | Date | What changed |
 |---|---|---|
+| 2.18 | 29 Dec 2026 | Template = the Bloomfields model v2.3h. Model v2.3h (29 Dec 2026): new kitchen with a 90 cm gas hob over a 90 cm built-in oven, no oven tower and no pantry (continuous counter and wall units), microwave in an open oak box; garden glass from floor to ceiling; both girls' glass panels slide; no shared switch ports (home control screen on port 23, mini PC on SFP 25); the model opens in its photoreal look (soft sun shadows and depth in the corners). Version 2.17 kept as `3D-Model-Kit-Skill_2026-12-29.zip` |
 | 2.17 | 29 Dec 2026 | Template = the Bloomfields model v2.3f. Model v2.3a to v2.3f (28 Dec 2026): reception AC is a wall split unit over the entry mirror and the kitchen AC box is gone, so the kitchen units run to the 2.70 m ceiling; the slatted entry partition is 30% of its length; the family shower has a wall-hung seat under the rain head, a linear drain across under it, a lit 12 V niche raised to 1.40-1.70 m and a hand shower below it; 2 kW electric wall heaters in the family bathroom and en-suite; no master drop wall; the girls' wardrobes are 0.85 m with mirror doors and their AC is centred on the door; the six chosen Hikvision 6 MP cameras with their real view angles and a DS-7616NXI-K2 recorder with a 6 TB disk in the rack; the ceiling shadow-gap LED shows lit with a soft wall wash and a floor shadow gap with no light runs at the foot of every wall in every room. Version 2.16 kept as `3D-Model-Kit-Skill_2026-12-27.zip` |
 | 2.16 | 27 Dec 2026 | Template = the Bloomfields model v2.2z. v2.2y adds a Photo view: a level camera at eye level (1.45 m) with real lenses (16 to 35 mm full-frame), ready photo spots in each room, Day or Evening light, a Depth option and Take photo for a sharp 3:2 picture; the entry mirror now draws in every browser. v2.2z makes the home screen's status chips fit narrow screens: they keep the icon and number, then the date line makes way, then they take a row of their own. Version 2.15 kept as `3D-Model-Kit-Skill_2026-12-24.zip` |
 | 2.15 | 20 Dec 2026 | Template = the Bloomfields model v2.0m. Model v2.0m: the tiled cistern box behind the family bathroom WC is now 1.00 m wide (was 1.18 m and ran on to the vanity), starting beside the shower glass; the WC has not moved. Version 2.14 kept as `3D-Model-Kit-Skill_2026-12-20.zip` |

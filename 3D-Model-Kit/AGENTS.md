@@ -1,7 +1,7 @@
 # Apartment 3D model kit: instructions for coding agents
 
 You build ONE self-contained, interactive 3D HTML model per apartment from the owner's brief, by changing the layout
-data and the room furnishing of a proven template (`assets/template.html`, the Bloomfields model v2.3h of 29 Dec 2026, which opens on its home screen)
+data and the room furnishing of a proven template (`assets/template.html`, the Bloomfields model v2.3i of 29 Dec 2026, which opens on its home screen)
 instead of starting from scratch. The repository belongs to Khaled Hamad (Cairo). The models are for design evaluation
 by him and the apartment owners.
 

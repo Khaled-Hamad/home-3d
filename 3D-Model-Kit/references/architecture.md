@@ -2,7 +2,7 @@
 
 The model is ONE self-contained HTML file (about 2 MB, no internet needed): Three.js is bundled inside, every texture is
 painted in code, and the whole apartment is generated in the browser in about 30 seconds of start-up. The template is
-`assets/template.html` (Bloomfields v2.3h, 29 Dec 2026). It opens on the home screen, the Home Assistant style panel over the
+`assets/template.html` (Bloomfields v2.3i, 29 Dec 2026). It opens on the home screen, the Home Assistant style panel over the
 3D model ("Home screen" and "Devices" below); a window marked `shutter: false` has no roller shutter.
 
 ## Coordinates and units

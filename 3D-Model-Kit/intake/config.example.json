@@ -1,0 +1,4 @@
+{
+  "sendTo": { "name": "Khaled Hamad", "email": "you@example.com", "note": "You can also send it on WhatsApp." },
+  "buildService": { "enabled": false, "endpoint": "", "token": "", "label": "Send to the 3D build service" }
+}

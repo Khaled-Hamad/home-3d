@@ -1,0 +1,17 @@
+{
+  "name": "apartment-3d-model-kit",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Owner brief app, template and scripts for building interactive 3D models of apartments and villas.",
+  "scripts": {
+    "brief": "python3 scripts/brief_check.py",
+    "gaps": "python3 scripts/check_gaps.py",
+    "syntax": "python3 scripts/syntax_check.py",
+    "render": "node scripts/render_test.js",
+    "intake": "python3 intake/build.py",
+    "mock-service": "node tools/mock-build-service.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

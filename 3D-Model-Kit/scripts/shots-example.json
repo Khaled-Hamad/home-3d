@@ -1,0 +1,9 @@
+{
+  "viewport": { "width": 1400, "height": 880 },
+  "list": [
+    { "name": "01_home", "ui": true },
+    { "name": "02_plan_all_rooms", "ui": false, "view": "plan", "plan": [8, 5, 1] },
+    { "name": "03_room_kitchen", "ui": false, "room": "kitchen", "highlight": "kitchen" },
+    { "name": "04_wifi", "ui": false, "layer": "wificov", "cam": [[8, 21, 5.4], [8, 0, 5.2]] }
+  ]
+}

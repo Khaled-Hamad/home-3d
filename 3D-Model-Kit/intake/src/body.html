@@ -1,0 +1,31 @@
+<header class="top">
+  <button class="btn ghost small navbtn" id="btnNav" type="button" aria-expanded="false" aria-controls="rail">Pages</button>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
+    <div><div class="t">Home 3D model</div><div class="s">Owner brief</div></div>
+  </div>
+  <div class="proj" id="projChip"></div>
+  <div class="grow"></div>
+  <button class="ichip" id="issueChip" type="button" aria-expanded="false" aria-controls="issuePanel"></button>
+  <div class="saved" id="saveState" role="status" aria-live="polite"></div>
+  <div class="topbtns">
+    <button class="btn ghost small" type="button" id="btnOpen">Open a saved brief</button>
+    <button class="btn ghost small" type="button" id="btnNew">Start a new brief</button>
+  </div>
+  <input type="file" id="openFile" accept=".zip,.json,application/zip,application/json" hidden>
+</header>
+<div id="issuePanel" role="dialog" aria-label="What is left" hidden></div>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Pages"><div id="railTree"></div><p class="railnote">Your answers are saved on this device as you go. Nothing is sent anywhere until you download or send the package.</p></nav>
+  <main id="main" tabindex="-1">
+    <div class="progress"><div class="bar"><span id="progBar"></span></div><div class="ptxt" id="progTxt"></div></div>
+    <section id="stepHost" aria-live="off"></section>
+    <div class="navrow" id="navRow">
+      <button class="btn" type="button" id="btnBack">Back</button>
+      <div class="grow"></div>
+      <button class="btn primary" type="button" id="btnNext">Next</button>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="tip" role="tooltip" hidden></div>
